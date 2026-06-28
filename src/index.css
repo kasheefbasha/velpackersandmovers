@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Sora", "Poppins", sans-serif;
+  
+  --color-brand-blue: #0ea5e9;
+  --color-brand-orange: #f97316;
+  --color-dark-bg: #0B0F19;
+  --color-dark-surface: #111827;
+  --color-dark-border: #1F2937;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300 dark:bg-dark-bg dark:text-gray-100;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-gray-200 shadow-xl dark:bg-dark-surface/60 dark:border-dark-border;
+  }
+  
+  .glass-nav {
+    @apply bg-white/80 backdrop-blur-lg border-b border-gray-200 shadow-sm dark:bg-[#0B0F19]/80 dark:border-dark-border;
+  }
+
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-teal-400 dark:to-cyan-300;
+  }
+
+  .text-gradient-accent {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-yellow-500;
+  }
+}
